@@ -1065,10 +1065,6 @@ tion-all shadow-red-glow">
                     <p id="auth-user-email" class="text-sm text-gray-400"></p>
                     <span id="auth-provider-badge" class="inline-flex items-center gap-1.5 mt-2 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-ags-black border border-ags-grayDark text-gray-300"></span>
                 </div>
-                <div class="bg-ags-black/70 border border-ags-grayDark rounded-xl p-3 text-xs text-gray-300 flex items-center justify-between">
-                    <span><i class="fa-solid fa-cloud-check text-emerald-400 mr-1.5"></i>Rutinas sincronizadas</span>
-                    <span id="auth-saved-count" class="font-bold text-ags-red">0 guardadas</span>
-                </div>
                 <button onclick="logout()" class="w-full border border-white/25 hover:border-ags-red hover:text-ags-red py-2.5 rounded-lg font-semibold transition-colors">Cerrar sesión</button>
             </div>
         </div>
@@ -2146,12 +2142,8 @@ window.open(waUrl, '_blank');
                         ? '<i class="fa-brands fa-google text-ags-red"></i> Cuenta de Google vinculada'
                         : '<i class="fa-solid fa-envelope text-ags-red"></i> Cuenta con Email y contraseña';
                 }
-                const savedCountEl = document.getElementById('auth-saved-count');
-                if (savedCountEl) {
-                    savedCountEl.textContent = `${plannerSavedCache.length} ${plannerSavedCache.length === 1 ? 'guardada' : 'guardadas'}`;
-                }
                 if (syncNote) {
-                    syncNote.innerHTML = `<i class="fa-solid fa-cloud-check text-emerald-400 mr-1"></i>Conectado como <strong class="text-white">${plannerEscape(name)}</strong>. Tus rutinas se guardan y sincronizan en la nube.`;
+                    syncNote.innerHTML = `<i class="fa-solid fa-cloud-check text-emerald-400 mr-1"></i>Conectado como <strong class="text-white">${plannerEscape(name)}</strong>.`;
                 }
 
                 const av = document.getElementById('auth-avatar');
