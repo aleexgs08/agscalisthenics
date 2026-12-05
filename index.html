@@ -195,7 +195,7 @@
                     </div>
 
                     <h1 class="text-4xl sm:text-6xl lg:text-7xl font-bold leading-[1.05] text-white">
-                        DOMINA LOS <span class="text-ags-red">BÁSICOS</span> Y DESAFÍA LA GRAVEDAD CON <span class="underline decoration-ags-red decoration-4 underline-offset-8">ESTÁTICOS</span>
+                        DOMINA TU <span class="text-ags-red">FUERZA</span>, CONSIGUE TUS <span class="underline decoration-ags-red decoration-4 underline-offset-8">OBJETIVOS</span>
                     </h1>
 
                     <p class="text-base sm:text-lg text-gray-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
@@ -415,68 +415,42 @@
     ====================================================================== -->
     <section id="servicios" class="py-20 bg-ags-offwhite text-ags-black">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            
-            <!-- Encabezado de sección -->
-            <div class="text-center max-w-3xl mx-auto mb-12">
-                <span class="inline-block text-ags-red font-bold text-xs sm:text-sm uppercase tracking-widest mb-2">Catálogo Oficial de Entrenamiento</span>
-                <h2 class="text-3xl sm:text-5xl font-bold text-ags-black mb-4">SERVICIOS Y PLANES DE ENTRENAMIENTO</h2>
-                <p class="text-ags-grayMid text-base sm:text-lg">
-                    Elige el formato que mejor se adapte a tus objetivos: rutinas personalizadas a medida, seguimiento mensual 24/7, clases individuales o en grupo reducido, y guías digitales paso a paso.
-                </p>
+
+            <!-- Encabezado de sección: solo título y botones de filtro -->
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <h2 class="text-3xl sm:text-5xl font-bold text-ags-black">SERVICIOS Y PLANES DE ENTRENAMIENTO</h2>
             </div>
 
-            <!-- Pestañas / Filtros Interactivos por Categoría -->
+            <!-- Pestañas / Filtros por categoría -->
             <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12" role="tablist">
                 <button onclick="filterServices('all')" id="tab-all" class="service-tab active px-5 py-3 rounded-xl font-sport text-sm sm:text-base tracking-wider transition-all bg-ags-black text-white shadow-md">
                     TODOS LOS SERVICIOS
                 </button>
-                <button onclick="filterServices('rutinas')" id="tab-rutinas" class="service-tab px-5 py-3 rounded-xl font-sport text-sm sm:text-base tracking-wider transition-all bg-white text-ags-black border border-ags-grayLight hover:border-ags-red">
-                    <i class="fa-solid fa-clipboard-list mr-1.5 text-ags-red"></i>RUTINAS PERSONALIZADAS
-                </button>
                 <button onclick="filterServices('asesorias')" id="tab-asesorias" class="service-tab px-5 py-3 rounded-xl font-sport text-sm sm:text-base tracking-wider transition-all bg-white text-ags-black border border-ags-grayLight hover:border-ags-red">
-                    <i class="fa-solid fa-user-check mr-1.5 text-ags-red"></i>ASESORÍAS MENSUALES
-                </button>
-                <button onclick="filterServices('clases')" id="tab-clases" class="service-tab px-5 py-3 rounded-xl font-sport text-sm sm:text-base tracking-wider transition-all bg-white text-ags-black border border-ags-grayLight hover:border-ags-red">
-                    <i class="fa-solid fa-users mr-1.5 text-ags-red"></i>CLASES 1 A 1 / GRUPOS
+                    <i class="fa-solid fa-user-check mr-1.5 text-ags-red"></i>ASESORÍAS
                 </button>
                 <button onclick="filterServices('ebooks')" id="tab-ebooks" class="service-tab px-5 py-3 rounded-xl font-sport text-sm sm:text-base tracking-wider transition-all bg-white text-ags-black border border-ags-grayLight hover:border-ags-red">
                     <i class="fa-solid fa-book-open mr-1.5 text-ags-red"></i>EBOOKS
                 </button>
             </div>
 
-            <!-- Contenedor Dinámico de Categorías -->
             <div class="space-y-16">
 
-                <!-- 1. CATEGORÍA: RUTINAS -->
-                <div id="cat-rutinas" class="service-category-block">
-                    <div class="flex flex-col md:flex-row md:items-end justify-between border-b-2 border-ags-black pb-4 mb-8 gap-2">
-                        <div>
-                            <span class="text-xs font-bold uppercase tracking-widest text-ags-red">Pago Único · 100% Individualizadas</span>
-                            <h3 class="text-2xl sm:text-3xl font-bold text-ags-black">1. RUTINAS DE ENTRENAMIENTO</h3>
-                        </div>
-                        <p class="text-sm text-ags-grayMid font-medium">Rutinas adaptadas al nivel y objetivo específico de cada persona.</p>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="grid-rutinas">
-                        <!-- Renderizado por JS para mantener sincronización perfecta con el carrito -->
-                    </div>
-                </div>
-
-                <!-- 2. CATEGORÍA: ASESORÍAS ONLINE / PRESENCIAL -->
+                <!-- 1. SEGUIMIENTO ÉLITE -->
                 <div id="cat-asesorias" class="service-category-block">
                     <div class="flex flex-col md:flex-row md:items-end justify-between border-b-2 border-ags-black pb-4 mb-6 gap-2">
                         <div>
-                            <span class="text-xs font-bold uppercase tracking-widest text-ags-red">Suscripción Mensual · Seguimiento Integral</span>
-                            <h3 class="text-2xl sm:text-3xl font-bold text-ags-black">2. ASESORÍAS ONLINE / PRESENCIAL</h3>
+                            <span class="text-xs font-bold uppercase tracking-widest text-ags-red">Seguimiento Integral · 1, 3 o 6 meses</span>
+                            <h3 class="text-2xl sm:text-3xl font-bold text-ags-black">1. SEGUIMIENTO ÉLITE</h3>
                         </div>
-                        <p class="text-sm text-ags-grayMid font-medium">Acompañamiento continuo con Alejandro García Simón.</p>
+                        <p class="text-sm text-ags-grayMid font-medium">Todos tus objetivos en un solo plan, con acompañamiento directo de Alejandro García Simón.</p>
                     </div>
 
-                    <!-- Banner destacado con TODO lo que incluyen las asesorías -->
+                    <!-- Banner con todo lo que incluye el seguimiento -->
                     <div class="bg-ags-black text-white rounded-2xl p-6 sm:p-8 mb-8 border-l-4 border-ags-red shadow-lg">
-                        <div class="flex items-center gap-3 mb-4">
-                            <span class="bg-ags-red text-white text-xs font-bold uppercase px-3 py-1 rounded-md">Incluido en todos los planes mensuales</span>
-                            <h4 class="text-lg sm:text-xl font-bold tracking-wide text-white">¿QUÉ INCLUYE TU ASESORÍA MENSUAL?</h4>
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-3 mb-4">
+                            <span class="bg-ags-red text-white text-xs font-bold uppercase px-3 py-1 rounded-md self-start">Incluido en los 3 planes</span>
+                            <h4 class="text-lg sm:text-xl font-bold tracking-wide text-white">¿QUÉ INCLUYE EL SEGUIMIENTO ÉLITE?</h4>
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-sm text-gray-200">
                             <div class="flex items-start gap-3 bg-ags-grayDark/60 p-3.5 rounded-xl">
@@ -501,55 +475,22 @@
                             </div>
                             <div class="flex items-start gap-3 bg-ags-grayDark/60 p-3.5 rounded-xl">
                                 <i class="fa-solid fa-crown text-ags-red text-lg mt-0.5"></i>
-                                <span><strong>Acceso al grupo VIP</strong> donde están todos los alumnos compartiendo progresos y dudas.</span>
+                                <span><strong>Acceso a AGS VIP CLUB</strong>, el grupo privado donde todos los alumnos comparten progresos y dudas.</span>
                             </div>
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" id="grid-asesorias">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4" id="grid-asesorias">
                         <!-- Renderizado por JS -->
                     </div>
                 </div>
 
-                <!-- 3. CATEGORÍA: CLASES DE CALISTENIA ONLINE / PRESENCIAL -->
-                <div id="cat-clases" class="service-category-block">
-                    <div class="flex flex-col md:flex-row md:items-end justify-between border-b-2 border-ags-black pb-4 mb-6 gap-2">
-                        <div>
-                            <span class="text-xs font-bold uppercase tracking-widest text-ags-red">Sesiones de 1 Hora · Individual o Compartida</span>
-                            <h3 class="text-2xl sm:text-3xl font-bold text-ags-black">3. CLASES DE CALISTENIA ONLINE / PRESENCIAL</h3>
-                        </div>
-                        <p class="text-sm text-ags-grayMid font-medium">1 hora adaptada a tu nivel. ¡Comparte clase entre 2 o 3 personas y ahorra!</p>
-                    </div>
-
-                    <!-- Calculadora interactiva de grupo para clases -->
-                    <div class="bg-white border border-ags-grayLight rounded-2xl p-5 mb-8 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
-                        <div class="flex items-center gap-3">
-                            <div class="w-11 h-11 rounded-xl bg-ags-red/10 text-ags-red flex items-center justify-center text-xl shrink-0">
-                                <i class="fa-solid fa-user-group"></i>
-                            </div>
-                            <div>
-                                <h4 class="text-base font-bold text-ags-black">SIMULADOR DE CLASE COMPARTIDA (1 A 3 PERSONAS)</h4>
-                                <p class="text-xs sm:text-sm text-ags-grayMid">Selecciona cuántas personas asistiréis a la sesión de 1 hora para ver el coste por persona:</p>
-                            </div>
-                        </div>
-                        <div class="inline-flex rounded-xl bg-ags-offwhite p-1.5 border border-ags-grayLight shrink-0">
-                            <button onclick="setClassGroupSize(1)" id="grp-btn-1" class="grp-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-ags-red text-white">1 Persona</button>
-                            <button onclick="setClassGroupSize(2)" id="grp-btn-2" class="grp-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-ags-black hover:bg-gray-200">2 Personas (-50%)</button>
-                            <button onclick="setClassGroupSize(3)" id="grp-btn-3" class="grp-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-ags-black hover:bg-gray-200">3 Personas (-66%)</button>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="grid-clases">
-                        <!-- Renderizado por JS -->
-                    </div>
-                </div>
-
-                <!-- 4. CATEGORÍA: EBOOKS -->
+                <!-- 2. EBOOKS -->
                 <div id="cat-ebooks" class="service-category-block">
                     <div class="flex flex-col md:flex-row md:items-end justify-between border-b-2 border-ags-black pb-4 mb-8 gap-2">
                         <div>
                             <span class="text-xs font-bold uppercase tracking-widest text-ags-red">Acceso Inmediato · Guía + Vídeos Explicativos</span>
-                            <h3 class="text-2xl sm:text-3xl font-bold text-ags-black">4. EBOOKS DE ESPECIALIZACIÓN</h3>
+                            <h3 class="text-2xl sm:text-3xl font-bold text-ags-black">2. EBOOKS DE ESPECIALIZACIÓN</h3>
                         </div>
                         <p class="text-sm text-ags-grayMid font-medium">Libros digitales con todos los pasos, información y vídeos explicativos para lograr tu objetivo.</p>
                     </div>
@@ -656,7 +597,7 @@
                 </div>
                 <a href="#servicios" class="shrink-0 bg-ags-red hover:bg-ags-darkRed text-white font-sport text-base tracking-wider px-6 py-3.5 rounded-xl transi
 tion-all shadow-red-glow">
-                    SOLICITAR MI RUTINA A MEDIDA
+                    VER SEGUIMIENTO ÉLITE
                 </a>
             </div>
         </div>
@@ -779,7 +720,7 @@ tion-all shadow-red-glow">
                             </div>
                             <div class="flex items-center gap-2 text-gray-300">
                                 <i class="fa-solid fa-check-circle text-ags-red"></i>
-                                <span>Clases Presenciales</span>
+                                <span>Seguimiento Personalizado</span>
                             </div>
                             <div class="flex items-center gap-2 text-gray-300">
                                 <i class="fa-solid fa-check-circle text-ags-red"></i>
@@ -825,7 +766,7 @@ tion-all shadow-red-glow">
                                 <i class="fa-solid fa-comments text-ags-red"></i>
                             </div>
                             <h4 class="text-lg font-bold text-ags-black mb-1">Feedback Diario Real</h4>
-                            <p class="text-sm text-ags-grayMid">Corrección constante mediante vídeo en las asesorías mensuales para pulir cada detalle técnico desde el primer día.</p>
+                            <p class="text-sm text-ags-grayMid">Corrección constante mediante vídeo en el seguimiento para pulir cada detalle técnico desde el primer día.</p>
                         </div>
 
                         <div class="p-5 rounded-2xl bg-ags-offwhite border border-ags-grayLight">
@@ -833,7 +774,7 @@ tion-all shadow-red-glow">
                                 <i class="fa-solid fa-users text-ags-red"></i>
                             </div>
                             <h4 class="text-lg font-bold text-ags-black mb-1">Flexibilidad de Formatos</h4>
-                            <p class="text-sm text-ags-grayMid">Desde ebooks autodidactas y rutinas puntuales hasta clases presenciales/online 1 a 1 o en grupos de 2-3 personas.</p>
+                            <p class="text-sm text-ags-grayMid">Desde ebooks autodidactas hasta seguimiento individual contigo durante 1, 3 o 6 meses, con revisión diaria de tus vídeos.</p>
                         </div>
                     </div>
                 </div>
@@ -868,9 +809,7 @@ tion-all shadow-red-glow">
                 <!-- Enlaces rápidos -->
                 <div class="flex flex-wrap justify-center gap-6 text-sm font-semibold text-gray-300">
                     <a href="#inicio" class="hover:text-ags-red transition-colors">Inicio</a>
-                    <a href="#servicios" class="hover:text-ags-red transition-colors">Rutinas</a>
-                    <a href="#servicios" class="hover:text-ags-red transition-colors">Asesorías</a>
-                    <a href="#servicios" class="hover:text-ags-red transition-colors">Clases</a>
+                    <a href="#servicios" class="hover:text-ags-red transition-colors">Seguimiento Élite</a>
                     <a href="#servicios" class="hover:text-ags-red transition-colors">Ebooks</a>
                     <a href="#rutinas-gratis" class="hover:text-ags-red transition-colors">Rutinas Gratis</a>
                 </div>
@@ -1091,129 +1030,17 @@ tion-all shadow-red-glow">
         // ---------------------------------------------------------------------
         // 1. BASE DE DATOS DE SERVICIOS (EXTRAÍDA EXACTAMENTE DEL PDF)
         // ---------------------------------------------------------------------
+        // Seguimiento Élite: 3 duraciones (precio base 70 €/mes)
+        const ELITE_PLANS = [
+            { months: 1, price: 70,  badge: 'Plan Flexible' },
+            { months: 3, price: 200, badge: 'Plan Intermedio' },
+            { months: 6, price: 360, badge: 'Mejor precio', popular: true, bonus: true, installments: [120, 120, 120] }
+        ];
+        const ELITE_BASE_MONTHLY = 70;
+        const ELITE_DESCRIPTION = 'El programa de alto rendimiento más completo: seguimiento individualizado con todos los objetivos que elijas (estáticos, básicos o los que necesites) y supervisión directa.';
+        const ELITE_FEATURES = ['Todos tus objetivos en un solo plan', 'Revisiones diarias + llamada semanal', 'Grupo VIP + vídeos técnicos', 'Dudas resueltas las 24 horas'];
+
         const SERVICES_DATA = [
-            // Categoría 1: Rutinas (Pago único)
-            {
-                id: 'rutina-plancha',
-                category: 'rutinas',
-                title: 'Rutina de Plancha',
-                price: 25,
-                period: 'pago único',
-                badge: 'Estáticos · Empuje',
-                description: 'Planificación personalizada enfocada en progresiones de Planche (Tuck, Advanced Tuck, Straddle o Full) adaptada a tu nivel.',
-                features: ['Adaptada a tu nivel actual', 'Progresiones de fuerza y bloqueo', 'Series, repeticiones y descansos']
-            },
-            {
-                id: 'rutina-front',
-                category: 'rutinas',
-                title: 'Rutina de Front Lever',
-                price: 25,
-                period: 'pago único',
-                badge: 'Estáticos · Tracción',
-                description: 'Programa específico para desarrollar la fuerza escapular y de tracción horizontal necesaria para dominar el Front Lever.',
-                features: ['Adaptada a tu nivel actual', 'Trabajo específico de dorsal y core', 'Progresiones paso a paso']
-            },
-            {
-                id: 'rutina-combo',
-                category: 'rutinas',
-                title: 'Rutina de Plancha y Front Lever',
-                price: 40,
-                period: 'pago único',
-                badge: 'Pack Estáticos · Ahorra 10€',
-                popular: true,
-                description: 'Combinación equilibrada de empuje y tracción estática para progresar simultáneamente en Plancha y Front Lever sin sobrecarga.',
-                features: ['Equilibrio empuje / tracción', 'Gestión inteligente de fatiga', 'Adaptada a tu objetivo']
-            },
-            {
-                id: 'rutina-basicos',
-                category: 'rutinas',
-                title: 'Rutina de Básicos / Fullbody',
-                price: 20,
-                period: 'pago único',
-                badge: 'Fuerza Base',
-                description: 'Rutina integral centrada en dominadas, fondos, flexiones, pierna y core para construir una base atlética sólida.',
-                features: ['Enfoque fullbody estructural', 'Ideal para ganar fuerza y músculo', 'Adaptada a tu nivel']
-            },
-
-            // Categoría 2: Asesorías Online / Presencial (Suscripción mensual)
-            {
-                id: 'asesoria-plancha',
-                category: 'asesorias',
-                title: 'Seguimiento de Plancha',
-                price: 40,
-                period: '/mes',
-                badge: 'Asesoría Mensual',
-                description: 'Seguimiento individualizado mensual con revisión diaria de vídeos, llamada semanal y soporte 24h enfocado en Plancha.',
-                features: ['Estructura semanal + Grupo VIP', 'Feedback y revisiones diarias', '1 llamada semanal + Dudas 24h']
-            },
-            {
-                id: 'asesoria-front',
-                category: 'asesorias',
-                title: 'Seguimiento de Front Lever',
-                price: 40,
-                period: '/mes',
-                badge: 'Asesoría Mensual',
-                description: 'Acompañamiento mensual completo para desbloquear y perfeccionar tu Front Lever con corrección técnica diaria.',
-                features: ['Estructura semanal + Grupo VIP', 'Feedback y revisiones diarias', '1 llamada semanal + Dudas 24h']
-            },
-            {
-                id: 'asesoria-combo',
-                category: 'asesorias',
-                title: 'Seguimiento Élite',
-                price: 70,
-                period: '/mes',
-                badge: 'Plan Más Completo',
-                popular: true,
-                description: 'El programa de alto rendimiento más completo: seguimiento individualizado con todos los objetivos que elijas (estáticos, básicos o los que necesites) y supervisión directa.',
-                features: ['Todos tus objetivos en un solo plan', 'Revisiones diarias + Llamada semanal', 'Grupo VIP + Vídeos técnicos']
-            },
-            {
-                id: 'asesoria-basicos',
-                category: 'asesorias',
-                title: 'Seguimiento Básicos / Fullbody',
-                price: 30,
-                period: '/mes',
-                badge: 'Asesoría Mensual',
-                description: 'Entrenamiento mensual supervisado para mejorar tus marcas en básicos, técnica limpia y acondicionamiento físico general.',
-                features: ['Estructura semanal personalizada', 'Revisiones diarias + Llamada semanal', 'Grupo VIP + Soporte 24 horas']
-            },
-
-            // Categoría 3: Clases de Calistenia Online / Presencial (1 hora, opción 1-3 personas)
-            {
-                id: 'clase-1',
-                category: 'clases',
-                title: '1 Clase de Calistenia',
-                price: 20,
-                period: 'sesión de 1h',
-                badge: 'Online / Presencial',
-                isClass: true,
-                description: 'Sesión práctica de 1 hora adaptada a tu nivel y objetivo. Posibilidad de entrenar 2 o 3 personas en la misma clase.',
-                features: ['Duración: 1 hora completa', 'Corrección técnica en tiempo real', 'Opción de compartir entre 2 o 3']
-            },
-            {
-                id: 'clase-pack-5',
-                category: 'clases',
-                title: 'Pack 5 Clases de Calistenia',
-                price: 90,
-                period: '5 sesiones de 1h',
-                badge: 'Ahorra 10€',
-                popular: true,
-                isClass: true,
-                description: 'Bono de 5 sesiones de 1 hora para consolidar progresiones de básicos o estáticos. Compartible entre 2 o 3 alumnos.',
-                features: ['5 sesiones de 1 hora (18€/clase)', 'Adaptadas a tu evolución', 'Opción de compartir entre 2 o 3']
-            },
-            {
-                id: 'clase-pack-10',
-                category: 'clases',
-                title: 'Pack 10 Clases de Calistenia',
-                price: 180,
-                period: '10 sesiones de 1h',
-                badge: 'Ahorra 20€',
-                isClass: true,
-                description: 'Bono intensivo de 10 sesiones de 1 hora con seguimiento técnico continuo. Ideal para entrenar solo o con compañeros.',
-                features: ['10 sesiones de 1 hora (18€/clase)', 'Máxima progresión técnica', 'Opción de compartir entre 2 o 3']
-            },
-
             // Categoría 4: Ebooks (Libros digitales + vídeos explicativos)
             {
                 id: 'ebook-planche',
@@ -1363,7 +1190,6 @@ tion-all shadow-red-glow">
         // El carrito se conserva entre la página principal y las fichas de asesoría.
         let cart = (() => { try { return JSON.parse(localStorage.getItem('agsCart') || '[]'); } catch (_) { return []; } })();
         function persistCart() { try { localStorage.setItem('agsCart', JSON.stringify(cart)); } catch (_) {} }
-        let classGroupSize = 1; // 1, 2 o 3 personas para calcular precio por persona en clases
         let activeFreeRoutine = 'planche';
         let activeFreeLevel = 'principiante';
         let completedExercises = new Set();
@@ -1377,64 +1203,128 @@ tion-all shadow-red-glow">
         // ---------------------------------------------------------------------
         // 4. RENDERIZADO DE TARJETAS DE SERVICIOS Y PLANES
         // ---------------------------------------------------------------------
-        function renderAllServices() {
-            const grids = {
-                rutinas: document.getElementById('grid-rutinas'),
-                asesorias: document.getElementById('grid-asesorias'),
-                clases: document.getElementById('grid-clases'),
-                ebooks: document.getElementById('grid-ebooks')
-            };
-
-            Object.values(grids).forEach(grid => { if (grid) grid.innerHTML = ''; });
-
-            SERVICES_DATA.forEach(item => {
-                const container = grids[item.category];
-                if (!container) return;
-
-                // Cálculo dinámico para clases si se comparte entre 2 o 3 personas
-                let displayPrice = `${item.price}€`;
-                let perPersonNote = '';
-                let effectivePrice = item.price;
-                let itemTitleWithOption = item.title;
-
-                if (item.isClass && classGroupSize > 1) {
-                    const perPerson = (item.price / classGroupSize).toFixed(2).replace('.00', '');
-                    displayPrice = `${perPerson}€ <span class="text-sm font-sans font-normal text-ags-grayMid">/ persona</span>`;
-                    perPersonNote = `<div class="mt-1 inline-block bg-ags-red/10 text-ags-red text-xs font-bold px-2.5 py-0.5 rounded">Total grupo (${classGroupSize} pers.): ${item.price}€</div>`;
-                    itemTitleWithOption = `${item.title} (Grupo ${classGroupSize} pers. - ${perPerson}€/pers.)`;
+        // Filtrar servicios por categoría (Todos / Asesorías / Ebooks)
+        function filterServices(category) {
+            document.querySelectorAll('.service-tab').forEach(btn => {
+                btn.classList.remove('bg-ags-black', 'text-white', 'shadow-md');
+                btn.classList.add('bg-white', 'text-ags-black', 'border', 'border-ags-grayLight');
+            });
+            const activeTab = document.getElementById(`tab-${category}`);
+            if (activeTab) {
+                activeTab.classList.remove('bg-white', 'text-ags-black', 'border', 'border-ags-grayLight');
+                activeTab.classList.add('bg-ags-black', 'text-white', 'shadow-md');
+            }
+            document.querySelectorAll('.service-category-block').forEach(block => {
+                if (category === 'all' || block.id === `cat-${category}`) {
+                    block.classList.remove('hidden');
+                } else {
+                    block.classList.add('hidden');
                 }
+            });
+        }
 
-                const cardBorder = item.popular 
-                    ? 'border-2 border-ags-red shadow-xl relative' 
+        function installmentsText(parts) {
+            return parts.every(x => x === parts[0]) ? `3 pagos de ${parts[0]} €` : `3 pagos de ${parts.join(' € + ')} €`;
+        }
+
+        function formatEuro(n) {
+            return Number.isInteger(n) ? String(n) : n.toFixed(2).replace('.', ',');
+        }
+
+        function renderElitePlans() {
+            const grid = document.getElementById('grid-asesorias');
+            if (!grid) return;
+            grid.innerHTML = ELITE_PLANS.map(p => {
+                const label = p.months === 1 ? '1 mes' : `${p.months} meses`;
+                const perMonth = p.price / p.months;
+                const perMonthText = `${Number.isInteger(perMonth) ? '' : '≈ '}${formatEuro(perMonth)} €/mes`;
+                const saving = ELITE_BASE_MONTHLY * p.months - p.price;
+                const cardBorder = p.popular
+                    ? 'border-2 border-ags-red shadow-xl relative'
                     : 'border border-ags-grayLight shadow-sm hover:border-ags-black';
-
-                const popularTag = item.popular 
-                    ? `<div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-ags-red text-white text-[11px] font-bold uppercase tracking-widest px-3.5 py-1 rounded-full shadow">MÁS SOLICITADO</div>` 
+                const popularTag = p.popular
+                    ? `<div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-ags-red text-white text-[11px] font-bold uppercase tracking-widest px-3.5 py-1 rounded-full shadow">MEJOR PRECIO</div>`
                     : '';
-
-                const cardHTML = item.category === 'asesorias' ? `
-                    <a href="asesorias.html?servicio=${item.id === 'asesoria-plancha' ? 'plancha' : item.id === 'asesoria-front' ? 'front' : item.id === 'asesoria-combo' ? 'elite' : 'basicos'}"
-                       class="group bg-white rounded-2xl p-6 flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 hover:shadow-xl ${cardBorder} cursor-pointer focus:outline-none focus:ring-2 focus:ring-ags-red"
-                       aria-label="Ver detalles de ${item.title}">
+                const savingChip = saving > 0
+                    ? `<div class="mt-2 inline-block bg-ags-red/10 text-ags-red text-xs font-bold px-2.5 py-0.5 rounded">Ahorras ${saving} € frente al plan mensual</div>`
+                    : '';
+                const bonusLine = p.bonus
+                    ? `<p class="text-xs font-bold text-green-700 mb-4"><i class="fa-solid fa-gift mr-1.5"></i>¡Incluye un mes de entrenamiento gratis!</p>`
+                    : '';
+                const paymentBlock = p.installments
+                    ? `<div class="mb-4">
+                            <label for="elite-pay-${p.months}" class="block text-[11px] font-bold uppercase tracking-wider text-ags-grayMid mb-1.5">Forma de pago</label>
+                            <select id="elite-pay-${p.months}" class="w-full px-3 py-2.5 rounded-xl bg-ags-offwhite border border-ags-grayLight text-ags-black text-sm font-semibold focus:outline-none focus:border-ags-red">
+                                <option value="unico">Pago completo · ${p.price} €</option>
+                                <option value="plazos">${installmentsText(p.installments)}</option>
+                            </select>
+                        </div>`
+                    : `<p class="text-xs font-semibold text-ags-grayMid mb-4"><i class="fa-solid fa-credit-card text-ags-red mr-1.5"></i>Pago completo</p>`;
+                return `
+                    <div class="bg-white rounded-2xl p-6 flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 ${cardBorder}">
                         ${popularTag}
                         <div>
-                            <div class="flex items-center justify-between gap-2 mb-3">
-                                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-ags-offwhite text-ags-black border border-ags-grayLight">${item.badge}</span>
+                            <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-ags-offwhite text-ags-black border border-ags-grayLight">${p.badge}</span>
+                            <h4 class="text-xl font-bold text-ags-black mt-3">Seguimiento Élite</h4>
+                            <p class="font-sport text-lg tracking-wider text-ags-red mb-3">${label}</p>
+                            <div class="mb-4">
+                                <div class="font-sport text-4xl sm:text-5xl font-bold text-ags-black">${p.price}€</div>
+                                <span class="text-xs font-semibold text-ags-grayMid uppercase tracking-wider">${perMonthText}</span>
+                                ${savingChip}
                             </div>
-                            <h4 class="text-xl font-bold text-ags-black mb-2">${item.title}</h4>
-                            <div class="mb-3">
-                                <div class="font-sport text-3xl sm:text-4xl font-bold text-ags-black">${displayPrice}</div>
-                                <span class="text-xs font-semibold text-ags-grayMid uppercase tracking-wider">${item.period}</span>
-                            </div>
-                            <p class="text-sm text-ags-grayMid leading-relaxed mb-5">${item.description}</p>
-                            <ul class="space-y-2 mb-6 border-t border-ags-grayLight pt-4">
-                                ${item.features.map(f => `<li class="flex items-start gap-2 text-xs sm:text-sm text-ags-black font-medium"><i class="fa-solid fa-check text-ags-red mt-1 shrink-0"></i><span>${f}</span></li>`).join('')}
+                            <p class="text-sm text-ags-grayMid leading-relaxed mb-5">${ELITE_DESCRIPTION}</p>
+                            <ul class="space-y-2 mb-5 border-t border-ags-grayLight pt-4">
+                                ${ELITE_FEATURES.map(f => `<li class="flex items-start gap-2 text-xs sm:text-sm text-ags-black font-medium"><i class="fa-solid fa-check text-ags-red mt-1 shrink-0"></i><span>${f}</span></li>`).join('')}
                             </ul>
+                            ${bonusLine}
+                            ${paymentBlock}
                         </div>
-                        <span class="w-full py-3 px-4 rounded-xl font-sport text-base tracking-wider transition-all flex items-center justify-center gap-2 ${item.popular ? 'bg-ags-red group-hover:bg-ags-darkRed text-white shadow-red-glow' : 'bg-ags-black group-hover:bg-ags-red text-white'}">
-                            <i class="fa-solid fa-arrow-right"></i><span>VER SERVICIO Y ELEGIR PLAN</span>
-                        </span>
-                    </a>` : `
+                        <button onclick="addElitePlan(${p.months})"
+                            class="w-full py-3 px-4 rounded-xl font-sport text-base tracking-wider transition-all flex items-center justify-center gap-2 ${p.popular ? 'bg-ags-red hover:bg-ags-darkRed text-white shadow-red-glow' : 'bg-ags-black hover:bg-ags-red text-white'}">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>AÑADIR AL PLAN</span>
+                        </button>
+                    </div>`;
+            }).join('');
+        }
+
+        // Añade un plan de Seguimiento Élite al carrito (sin página intermedia)
+        function addElitePlan(months) {
+            const p = ELITE_PLANS.find(x => x.months === months);
+            if (!p) return;
+            const label = months === 1 ? '1 mes' : `${months} meses`;
+            const sel = document.getElementById(`elite-pay-${months}`);
+            const split = !!(p.installments && sel && sel.value === 'plazos');
+            const paymentText = split ? installmentsText(p.installments) : `Pago completo de ${p.price} €`;
+            const bonusText = p.bonus ? ' · Incluye un mes gratis' : '';
+            const title = `Seguimiento Élite · ${label} · ${paymentText}${bonusText}`;
+            const id = `asesoria-elite-${months}-${split ? 'plazos' : 'unico'}`;
+            const item = { id, title, price: p.price, period: paymentText, quantity: 1 };
+            const idx = cart.findIndex(x => x.id === id);
+            if (idx > -1) cart[idx] = item; else cart.push(item);
+            persistCart();
+            updateCartUI();
+            showToast(`Seguimiento Élite (${label}) añadido a tu solicitud`);
+            const drawer = document.getElementById('cart-drawer');
+            if (drawer && drawer.classList.contains('translate-x-full')) toggleCartDrawer();
+        }
+
+        function renderAllServices() {
+            renderElitePlans();
+
+            const ebooksGrid = document.getElementById('grid-ebooks');
+            if (!ebooksGrid) return;
+            ebooksGrid.innerHTML = '';
+
+            SERVICES_DATA.forEach(item => {
+                const cardBorder = item.popular
+                    ? 'border-2 border-ags-red shadow-xl relative'
+                    : 'border border-ags-grayLight shadow-sm hover:border-ags-black';
+                const popularTag = item.popular
+                    ? `<div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-ags-red text-white text-[11px] font-bold uppercase tracking-widest px-3.5 py-1 rounded-full shadow">MÁS SOLICITADO</div>`
+                    : '';
+
+                ebooksGrid.insertAdjacentHTML('beforeend', `
                     <div class="bg-white rounded-2xl p-6 flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 ${cardBorder}">
                         ${popularTag}
                         <div>
@@ -1445,13 +1335,12 @@ tion-all shadow-red-glow">
                             </div>
 
                             <h4 class="text-xl font-bold text-ags-black mb-2">${item.title}</h4>
-                            
+
                             <div class="mb-3">
                                 <div class="font-sport text-3xl sm:text-4xl font-bold text-ags-black">
-                                    ${displayPrice}
+                                    ${item.price}€
                                 </div>
                                 <span class="text-xs font-semibold text-ags-grayMid uppercase tracking-wider">${item.period}</span>
-                                ${perPersonNote}
                             </div>
 
                             <p class="text-sm text-ags-grayMid leading-relaxed mb-5">
@@ -1468,57 +1357,16 @@ tion-all shadow-red-glow">
                             </ul>
                         </div>
 
-                        <button 
-                            onclick="addToCart('${item.id}', '${itemTitleWithOption.replace(/'/g, "\\'")}', ${effectivePrice}, '${item.period}')"
+                        <button
+                            onclick="addToCart('${item.id}', '${item.title.replace(/'/g, "\\'")}', ${item.price}, '${item.period}')"
                             class="w-full py-3 px-4 rounded-xl font-sport text-base tracking-wider transition-all flex items-center justify-center gap-2 ${item.popular ? 'bg-ags-red hover:bg-ags-darkRed text-white shadow-red-glow' : 'bg-ags-black hover:bg-ags-red text-white'}"
                         >
                             <i class="fa-solid fa-plus"></i>
                             <span>AÑADIR AL PLAN</span>
                         </button>
                     </div>
-                `;
-
-                container.insertAdjacentHTML('beforeend', cardHTML);
+                `);
             });
-        }
-
-        // Filtrar servicios por categoría
-        function filterServices(category) {
-            // Actualizar estilo de pestañas
-            document.querySelectorAll('.service-tab').forEach(btn => {
-                btn.classList.remove('bg-ags-black', 'text-white', 'shadow-md');
-                btn.classList.add('bg-white', 'text-ags-black', 'border', 'border-ags-grayLight');
-            });
-            const activeTab = document.getElementById(`tab-${category}`);
-            if (activeTab) {
-                activeTab.classList.remove('bg-white', 'text-ags-black', 'border', 'border-ags-grayLight');
-                activeTab.classList.add('bg-ags-black', 'text-white', 'shadow-md');
-            }
-
-            // Mostrar/Ocultar bloques
-            document.querySelectorAll('.service-category-block').forEach(block => {
-                if (category === 'all' || block.id === `cat-${category}`) {
-                    block.classList.remove('hidden');
-                } else {
-                    block.classList.add('hidden');
-                }
-            });
-        }
-
-        // Cambiar tamaño de grupo en la sección de clases (1, 2 o 3 personas)
-        function setClassGroupSize(size) {
-            classGroupSize = size;
-            [1, 2, 3].forEach(num => {
-                const btn = document.getElementById(`grp-btn-${num}`);
-                if (num === size) {
-                    btn.classList.add('bg-ags-red', 'text-white');
-                    btn.classList.remove('text-ags-black', 'hover:bg-gray-200');
-                } else {
-                    btn.classList.remove('bg-ags-red', 'text-white');
-                    btn.classList.add('text-ags-black', 'hover:bg-gray-200');
-                }
-            });
-            renderAllServices();
         }
 
         // ---------------------------------------------------------------------
@@ -1767,7 +1615,7 @@ tion-all shadow-red-glow">
                     <div class="bg-ags-black/70 border border-dashed border-ags-grayDark rounded-xl p-6 text-center space-y-2">
                         <i class="fa-solid fa-clipboard-question text-2xl text-gray-500"></i>
                         <p class="text-sm text-gray-400">Aún no has seleccionado ningún plan o servicio.</p>
-                        <p class="text-xs text-gray-500">Puedes añadir rutinas, asesorías, clases o ebooks desde el catálogo, o enviarnos una consulta directa aquí abajo.</p>
+                        <p class="text-xs text-gray-500">Puedes añadir el Seguimiento Élite o ebooks desde el catálogo, o enviarnos una consulta directa aquí abajo.</p>
                     </div>
                 `;
             } else {
@@ -1909,11 +1757,11 @@ window.open(waUrl, '_blank');
         }
 
         // Inicialización al cargar la página
-        // Enlace directo a la pestaña "Asesorías mensuales" (index.html#asesorias)
+        // Enlace directo al Seguimiento Élite (index.html#asesorias)
         function openAsesoriasFromHash() {
             if (window.location.hash !== '#asesorias') return;
             filterServices('asesorias');
-            const target = document.getElementById('servicios');
+            const target = document.getElementById('cat-asesorias') || document.getElementById('servicios');
             if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
         }
 
