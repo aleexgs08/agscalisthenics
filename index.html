@@ -83,6 +83,18 @@
             filter: drop-shadow(0 0 18px rgba(225, 29, 46, 0.35)) drop-shadow(0 4px 10px rgba(0,0,0,0.8));
         }
 
+    
+        /* Móvil: tarjetas en una fila deslizable */
+        @media (max-width: 767px) {
+            #grid-asesorias, #grid-ebooks, #skills .grid {
+                display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+                overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
+                padding-top: 1.25rem; padding-bottom: 1rem;
+            }
+            #grid-asesorias > *, #grid-ebooks > *, #skills .grid > * {
+                flex: 0 0 82%; min-width: 0; scroll-snap-align: start;
+            }
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-ags-red selection:text-white">
@@ -844,17 +856,19 @@
                             ${bonusLine}
                             ${paymentBlock}
                         </div>
-                        <button onclick="addElitePlan(${p.months})"
+                        <button onclick="requestElitePlan(${p.months})"
                             class="w-full py-3 px-4 rounded-xl font-sport text-base tracking-wider transition-all flex items-center justify-center gap-2 ${p.popular ? 'bg-ags-red hover:bg-ags-darkRed text-white shadow-red-glow' : 'bg-ags-black hover:bg-ags-red text-white'}">
-                            <i class="fa-solid fa-plus"></i>
-                            <span>AÑADIR AL PLAN</span>
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>SOLICITAR PLAZA</span>
                         </button>
                     </div>`;
             }).join('');
         }
 
-        // Añade un plan de Seguimiento Élite al carrito (sin página intermedia)
-        function addElitePlan(months) {
+        // Solicita un plan de Seguimiento Élite: solo se permite UNO de los tres planes.
+        // Si ya había otro plan Élite en la solicitud, se sustituye por el nuevo.
+        // Los ebooks se mantienen y se abre directamente la solicitud del plan.
+        function requestElitePlan(months) {
             const p = ELITE_PLANS.find(x => x.months === months);
             if (!p) return;
             const label = months === 1 ? '1 mes' : `${months} meses`;
@@ -865,13 +879,34 @@
             const title = `Seguimiento Élite · ${label} · ${paymentText}${bonusText}`;
             const id = `asesoria-elite-${months}-${split ? 'plazos' : 'unico'}`;
             const item = { id, title, price: p.price, period: paymentText, quantity: 1 };
-            const idx = cart.findIndex(x => x.id === id);
-            if (idx > -1) cart[idx] = item; else cart.push(item);
+            // Quitar cualquier plan Élite previo (solo se permite uno)
+            const replaced = cart.some(x => isEliteItem(x) && x.id !== id);
+            cart = cart.filter(x => !isEliteItem(x));
+            cart.unshift(item);
             persistCart();
             updateCartUI();
-            showToast(`Seguimiento Élite (${label}) añadido a tu solicitud`);
+            showToast(replaced ? `Plan cambiado a Seguimiento Élite (${label})` : `Seguimiento Élite (${label}) seleccionado`);
+            // Abrir directamente la solicitud del plan (con el formulario visible)
+            const form = document.getElementById('checkout-form');
+            const conf = document.getElementById('order-confirmation');
+            if (form) form.classList.remove('hidden');
+            if (conf) conf.classList.add('hidden');
             const drawer = document.getElementById('cart-drawer');
             if (drawer && drawer.classList.contains('translate-x-full')) toggleCartDrawer();
+        }
+
+        function isEliteItem(item) {
+            return !!item && typeof item.id === 'string' && item.id.indexOf('asesoria-elite-') === 0;
+        }
+
+        // Garantiza que, aunque haya datos antiguos guardados, solo quede un plan Élite
+        function normalizeCart() {
+            const elites = cart.filter(isEliteItem);
+            if (elites.length > 1) {
+                const keep = elites[elites.length - 1];
+                cart = cart.filter(x => !isEliteItem(x) || x === keep);
+                persistCart();
+            }
         }
 
         function renderAllServices() {
@@ -938,12 +973,12 @@
         // 7. CARRITO Y FLUJO DE CONTRATACIÓN CON ALEJANDRO GARCÍA SIMÓN
         // ---------------------------------------------------------------------
         function addToCart(id, title, price, period) {
-            const existingIndex = cart.findIndex(item => item.title === title);
+            const existingIndex = cart.findIndex(item => item.id === id);
             if (existingIndex > -1) {
-                cart[existingIndex].quantity += 1;
-            } else {
-                cart.push({ id, title, price, period, quantity: 1 });
+                showToast(`"${title}" ya está en tu solicitud`);
+                return;
             }
+            cart.push({ id, title, price, period, quantity: 1 });
             persistCart();
             updateCartUI();
             showToast(`"${title}" añadido a tu solicitud`);
@@ -981,7 +1016,7 @@
                     <div class="bg-ags-black/70 border border-dashed border-ags-grayDark rounded-xl p-6 text-center space-y-2">
                         <i class="fa-solid fa-clipboard-question text-2xl text-gray-500"></i>
                         <p class="text-sm text-gray-400">Aún no has seleccionado ningún plan o servicio.</p>
-                        <p class="text-xs text-gray-500">Puedes añadir el Seguimiento Élite o ebooks desde el catálogo, o enviarnos una consulta directa aquí abajo.</p>
+                        <p class="text-xs text-gray-500">Puedes solicitar un plan de Seguimiento Élite y añadir los ebooks que quieras desde el catálogo, o enviarnos una consulta directa aquí abajo.</p>
                     </div>
                 `;
             } else {
@@ -1136,6 +1171,7 @@ window.open(waUrl, '_blank');
 
         window.addEventListener('DOMContentLoaded', () => {
             document.getElementById('current-year').textContent = new Date().getFullYear();
+            normalizeCart();
             renderAllServices();
             updateCartUI();
             openAsesoriasFromHash();
