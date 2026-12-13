@@ -838,26 +838,34 @@
                         </div>`
                     : `<p class="text-xs font-semibold text-ags-grayMid mb-4"><i class="fa-solid fa-credit-card text-ags-red mr-1.5"></i>Pago completo</p>`;
                 return `
-                    <div class="bg-white rounded-2xl p-6 flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 ${cardBorder}">
+                    <div class="bg-white rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3 transition-all duration-200 hover:-translate-y-1 ${cardBorder}">
                         ${popularTag}
                         <div>
-                            <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-ags-offwhite text-ags-black border border-ags-grayLight">${p.badge}</span>
-                            <h4 class="text-xl font-bold text-ags-black mt-3">Seguimiento Élite</h4>
-                            <p class="font-sport text-lg tracking-wider text-ags-red mb-3">${label}</p>
-                            <div class="mb-4">
-                                <div class="font-sport text-4xl sm:text-5xl font-bold text-ags-black">${p.price}€</div>
-                                <span class="text-xs font-semibold text-ags-grayMid uppercase tracking-wider">${perMonthText}</span>
-                                ${savingChip}
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-ags-offwhite text-ags-black border border-ags-grayLight">${p.badge}</span>
+                                <span class="font-sport text-base tracking-wider text-ags-red">${label}</span>
                             </div>
-                            <p class="text-sm text-ags-grayMid leading-relaxed mb-5">${ELITE_DESCRIPTION}</p>
-                            <ul class="space-y-2 mb-5 border-t border-ags-grayLight pt-4">
-                                ${ELITE_FEATURES.map(f => `<li class="flex items-start gap-2 text-xs sm:text-sm text-ags-black font-medium"><i class="fa-solid fa-check text-ags-red mt-1 shrink-0"></i><span>${f}</span></li>`).join('')}
+                            <h4 class="text-lg font-bold text-ags-black mt-2">Seguimiento Élite</h4>
+                            <div class="flex items-end flex-wrap gap-x-3 gap-y-1 mt-1 mb-3">
+                                <div class="font-sport text-4xl font-bold text-ags-black leading-none">${p.price}€</div>
+                                <div class="pb-0.5">
+                                    <span class="block text-[11px] font-semibold text-ags-grayMid uppercase tracking-wider">${perMonthText}</span>
+                                    ${saving > 0 ? `<span class="inline-block mt-0.5 bg-ags-red/10 text-ags-red text-[11px] font-bold px-2 py-0.5 rounded">Ahorras ${saving} €</span>` : ''}
+                                </div>
+                            </div>
+                            <ul class="space-y-1 border-t border-ags-grayLight pt-3">
+                                ${ELITE_FEATURES.map(f => `<li class="flex items-start gap-2 text-xs text-ags-black font-medium"><i class="fa-solid fa-check text-ags-red mt-0.5 shrink-0"></i><span>${f}</span></li>`).join('')}
                             </ul>
-                            ${bonusLine}
-                            ${paymentBlock}
+                            ${p.bonus ? `<p class="text-[11px] font-bold text-green-700 mt-2"><i class="fa-solid fa-gift mr-1"></i>¡Incluye un mes de entrenamiento gratis!</p>` : ''}
+                            ${p.installments
+                                ? `<select id="elite-pay-${p.months}" aria-label="Forma de pago" class="w-full mt-2 px-3 py-2 rounded-xl bg-ags-offwhite border border-ags-grayLight text-ags-black text-xs font-semibold focus:outline-none focus:border-ags-red">
+                                        <option value="unico">Pago completo · ${p.price} €</option>
+                                        <option value="plazos">${installmentsText(p.installments)}</option>
+                                   </select>`
+                                : `<p class="text-[11px] font-semibold text-ags-grayMid mt-2"><i class="fa-solid fa-credit-card text-ags-red mr-1"></i>Pago completo</p>`}
                         </div>
                         <button onclick="requestElitePlan(${p.months})"
-                            class="w-full py-3 px-4 rounded-xl font-sport text-base tracking-wider transition-all flex items-center justify-center gap-2 ${p.popular ? 'bg-ags-red hover:bg-ags-darkRed text-white shadow-red-glow' : 'bg-ags-black hover:bg-ags-red text-white'}">
+                            class="w-full py-2.5 px-4 rounded-xl font-sport text-base tracking-wider transition-all flex items-center justify-center gap-2 ${p.popular ? 'bg-ags-red hover:bg-ags-darkRed text-white shadow-red-glow' : 'bg-ags-black hover:bg-ags-red text-white'}">
                             <i class="fa-solid fa-paper-plane"></i>
                             <span>SOLICITAR PLAZA</span>
                         </button>
