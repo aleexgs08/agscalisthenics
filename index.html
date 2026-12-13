@@ -643,18 +643,6 @@
                     <textarea id="client-goal" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-ags-black border border-ags-grayDark text-white text-sm focus:outline-none focus:border-ags-red"></textarea>
                 </div>
 
-                <!-- Resumen Total -->
-                <div class="bg-ags-black p-4 rounded-xl border border-ags-grayDark space-y-2">
-                    <div class="flex items-center justify-between text-sm text-gray-400">
-                        <span>Servicios incluidos:</span>
-                        <span id="cart-count-summary">0</span>
-                    </div>
-                    <div class="flex items-center justify-between text-lg font-bold text-white pt-2 border-t border-ags-grayDark">
-                        <span>TOTAL ESTIMADO:</span>
-                        <span id="cart-total-price" class="text-ags-red font-sport text-2xl">0€</span>
-                    </div>
-                </div>
-
                 <button type="submit" class="w-full bg-ags-red hover:bg-ags-darkRed text-white font-sport text-lg tracking-wider py-3.5 rounded-xl transition-all shadow-red-glow flex items-center justify-center gap-2">
                     <i class="fa-solid fa-paper-plane"></i>
                     <span>ENVIAR SOLICITUD A ALEJANDRO</span>
@@ -1015,8 +1003,8 @@
             const totalPrice = cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
 
             badge.textContent = totalItems;
-            countSummaryEl.textContent = totalItems;
-            totalEl.textContent = `${totalPrice}€`;
+            if (countSummaryEl) countSummaryEl.textContent = totalItems;
+            if (totalEl) totalEl.textContent = `${totalPrice}€`;
 
             if (cart.length === 0) {
                 clearBtn.classList.add('hidden');
