@@ -927,14 +927,14 @@
             SERVICES_DATA.forEach(item => {
                 const photos = item.photos.map(k => `<img src="${EBOOK_PHOTOS[k]}" alt="" class="h-full flex-1 min-w-0 object-cover">`).join('');
                 ebooksGrid.insertAdjacentHTML('beforeend', `
-                    <a href="${pages[item.id]}" class="relative block overflow-hidden rounded-2xl bg-black min-h-[10rem] ${item.popular ? 'border-2 border-ags-red' : 'border border-ags-grayDark'}">
-                        <div class="absolute inset-y-0 right-0 flex" style="width:52%">${photos}</div>
-                        <div class="absolute inset-0" style="background:linear-gradient(to right,#000 46%,rgba(0,0,0,0) 70%)"></div>
-                        <div class="relative flex flex-col justify-between gap-2 p-4 min-h-[10rem]" style="width:60%">
-                            <h4 class="${item.id === 'ebook-pack' ? 'text-sm' : 'text-base'} font-bold uppercase leading-tight text-white">${item.title}</h4>
+                    <a href="${pages[item.id]}" class="relative block w-full overflow-hidden rounded-2xl bg-black ${item.popular ? 'border-2 border-ags-red' : 'border border-ags-grayDark'}" style="aspect-ratio:2/1;container-type:inline-size">
+                        <div class="absolute inset-y-0 right-0 flex" style="width:50%">${photos}</div>
+                        <div class="absolute inset-0" style="background:linear-gradient(to right,#000 50%,rgba(0,0,0,0) 64%)"></div>
+                        <div class="absolute inset-y-0 left-0 flex flex-col justify-between" style="width:54%;padding:5cqw">
+                            <h4 class="font-bold uppercase text-white" style="font-size:${item.id === 'ebook-pack' ? 4 : 4.8}cqw;line-height:1.2">${item.title}</h4>
                             <div>
-                                <div class="font-sport text-3xl font-bold text-white leading-none">${item.price}€</div>
-                                <span class="block mt-2 text-sm font-bold text-ags-red">Ver información</span>
+                                <div class="font-sport font-bold text-white" style="font-size:9cqw;line-height:1">${item.price}€</div>
+                                <span class="block font-bold text-ags-red" style="font-size:4.2cqw;margin-top:1.5cqw">Ver información</span>
                             </div>
                         </div>
                     </a>
